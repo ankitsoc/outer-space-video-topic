@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "text": "This sugar cube weighs as much as a mountain.",
+   "start": 0.05,
+   "end": 2.93
+  },
+  {
+   "text": "If it were made of neutron star.",
+   "start": 3.56,
+   "end": 5.34
+  },
+  {
+   "text": "A neutron star is the crushed core of a dead star \u2014 more mass than our Sun, packed into a ball about 20 kilometres wide.",
+   "start": 5.67,
+   "end": 14.9,
+   "split": 10.2,
+   "text_a": "A neutron star is the crushed core of a dead star \u2014",
+   "a_end": 9.97,
+   "b_start": 10.44
+  },
+  {
+   "text": "So one sugar cube of it weighs about a billion tonnes. More than every human on Earth combined.",
+   "start": 15.29,
+   "end": 21.96,
+   "split": 19.0,
+   "text_a": "So one sugar cube of it weighs about a billion tonnes.",
+   "a_end": 18.89,
+   "b_start": 19.14
+  },
+  {
+   "text": "All of that\u2026 in one sugar cube.",
+   "start": 22.5,
+   "end": 25.04
+  }
+ ],
+ "scale_in": 16.9,
+ "km_callout": 13.3,
+ "tail": 0.6
+}
