@@ -102,21 +102,25 @@ Suggested upload order: 1 → 3 → 2 → 4 → 5 (open strong on the cheapest a
 ---
 
 ## Short 5 · Scale Shock: "This Sugar Cube Weighs a Mountain"
-**Length:** ~18s · **Pillar:** Scale Shock · **Loop:** ends on the sugar cube.
+**Length:** ~22s · **Pillar:** Scale Shock · **Loop:** the last shot pulls back to the first frame.
+**Production:** made entirely in Claude. The sugar cube shots are photo-real Blender renders, the space shots are real NASA animations, and the voice is yours.
 
-| Time | VO | VISUAL | TEXT |
+| Time (approx.) | VO (read this) | VISUAL | TEXT |
 |------|----|--------|------|
-| 0–3s | "This sugar cube weighs as much as a mountain." | C: macro shot of your fingers holding a sugar cube | |
-| 3–5s | "If it were made of neutron star." | B: NASA SVS neutron star visualisation, glowing and spinning | |
-| 5–10s | "A neutron star is the crushed core of a dead star: more mass than our Sun, packed into a ball about 20 kilometres wide." | B: neutron star shown over a real satellite view of a city for scale | **~20 km wide** |
-| 10–14s | "So one sugar cube of it weighs about a billion tonnes. More than every human on Earth combined." | C: hand places the cube on a kitchen scale, the display spins out of control (edited) | **1,000,000,000 t** |
-| 14–18s | "And you're holding it right now…" | C: back to the sugar cube macro, push in | |
+| 0–3s | "This sugar cube weighs as much as a mountain." | Blender: macro push-in on a sugar cube on dark slate | |
+| 3–5s | "If it were made of neutron star." | NASA: glowing spinning neutron star with beams | |
+| 5–8s | "A neutron star is the crushed core of a dead star…" | NASA: a star explodes into a supernova and leaves a pulsar | |
+| 8–13s | "…more mass than our Sun, packed into a ball about 20 kilometres wide." | NASA: neutron star hovering over San Francisco for scale | **~20 KM WIDE** |
+| 13–16s | "So one sugar cube of it weighs about a billion tonnes." | Blender: cube drops onto a kitchen scale, impact, display reads **Err** | **≈ 1,000,000,000 TONNES** |
+| 16–19s | "More than every human on Earth combined." | NASA: Earth at night (Black Marble), slow push-in | |
+| 19–22s | "All of that… in one sugar cube." | Blender: pull back to the opening frame of the cube | |
 
 *(loops into "This sugar cube weighs as much as a mountain.")*
 
 **Facts (NASA Imagine the Universe):** one sugar cube of neutron star material ≈ 1 trillion kg (1 billion tonnes), "about as much as a mountain". Diameter ~20 km, about 1.4–2× the Sun's mass. All humans combined weigh roughly 0.4–0.5 billion tonnes *[estimate: ~8.2 billion people × ~50–60 kg average]*.
 **Title:** This Sugar Cube Weighs a Mountain
 **Description (first line):** A sugar cube of neutron star weighs about a billion tonnes. Here's why.
+**Credits for description:** Neutron star and supernova animations: NASA's Goddard Space Flight Center (NICER mission / Conceptual Image Lab). Earth at night: NASA Earth Observatory / Goddard SVS (Black Marble). Sugar cube: original 3D render. Music: original.
 **Hashtags:** #neutronstar #space #astronomy #universe #shorts
 
 ---
