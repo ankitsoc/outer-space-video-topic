@@ -8,23 +8,42 @@ Suggested upload order: 1 → 3 → 2 → 4 → 5 (open strong on the cheapest a
 ---
 
 ## Short 1 · Scale Shock: "If Earth Were a Marble"
-**Length:** ~20s · **Pillar:** Scale Shock · **Loop:** the last line flows back into the first.
+**Length:** ~22s · **Pillar:** Scale Shock · **Loop:** the last line flows back into the first.
+**Production:** made entirely in Claude, in the same style as Short 5: photo-real Blender shots plus real NASA footage, with the voice from ElevenLabs.
 
-| Time | VO | VISUAL | TEXT |
-|------|----|--------|------|
-| 0–2s | "If Earth were this marble…" | C: close-up of your hand holding a 1 cm marble against the sky | |
-| 2–5s | "…the Sun would be a ball over a metre wide…" | C: walk up to a big ball (or a person holding a cutout circle) | **1.09 m** |
-| 5–8s | "…sitting more than a football field away." | C: wide drone or phone shot showing marble and ball on a field, 117 paces apart | **117 m** |
-| 8–11s | "And the nearest star after the Sun?" | B: SpaceEngine pull-back from the Sun into black space | |
-| 11–15s | "A ball smaller than a football…" | B: fly toward Proxima Centauri, a small red star | |
-| 15–18s | "…31,000 kilometres away. Most of the way around the real Earth." | A: NASA Earth-from-space shot with a line tracing ~¾ of the globe | **31,000 km** |
-| 18–20s | "That's how empty space is. And we all live on…" | C: back to the marble in your hand, push in | |
+### Voiceover (send this to ElevenLabs, same voice as Short 5)
+Leave a short pause (about 0.5 s) between lines. Line 5 should sound like a dramatic reveal.
+
+> 1. If Earth were this marble…
+> 2. the Sun would be a ball over a metre wide…
+> 3. sitting more than a football field away.
+> 4. And the nearest star after the Sun?
+> 5. A ball smaller than a football… thirty-one thousand kilometres away.
+> 6. That's most of the way around the real Earth.
+> 7. That's how empty space is. And we all live on…
 
 *(loops into "If Earth were this marble…")*
 
-**Facts:** Sun diameter ≈ 109 Earths → 1.09 m. 1 AU ≈ 11,740 Earth diameters → 117 m. Proxima Centauri: 4.25 light-years ≈ 268,000 AU → ~31,500 km; diameter about 0.15 Sun's → ~17 cm. Earth's circumference is 40,075 km.
+### Shot list
+| Time (approx.) | VO | VISUAL | TEXT |
+|---|---|---|---|
+| 0–2s | "If Earth were this marble…" | Blender: macro of a 1 cm glass marble with Earth's continents and clouds inside, resting on stadium grass at golden hour, slowly turning | |
+| 2–5s | "…the Sun would be a ball over a metre wide…" | Blender: the camera pulls back low over the grass, then whips around to a glowing 1.09 m Sun ball on the field (surface texture from real NASA SDO footage) | **1.09 m** |
+| 5–8s | "…sitting more than a football field away." | Blender: drone rise showing the whole stadium, the marble at one goal line and the Sun at the other; a measuring line draws between them | **117 m** |
+| 8–11s | "And the nearest star after the Sun?" | Real NASA SDO footage of the Sun → the camera pulls away into a black, twinkling star field (same look as Short 5) | |
+| 11–15s | "A ball smaller than a football… 31,000 km away." | Blender: long fly-through across the star field to Proxima Centauri, a small red dwarf glowing in the dark | **31,000 km** |
+| 15–18s | "That's most of the way around the real Earth." | Real NASA spinning Earth; a glowing line traces 79% of the way around the globe | **¾ OF EARTH** |
+| 18–22s | "That's how empty space is. And we all live on…" | Camera dives back down to the stadium and lands on the marble macro from the opening (loop) | |
+
+### Facts (checked)
+- Sun diameter ≈ 109 × Earth's, so a 1 cm Earth gives a **1.09 m** Sun.
+- Earth–Sun distance (1 AU) ≈ 11,740 Earth diameters, so **117 m**. A football pitch is about 100–110 m long.
+- Proxima Centauri: 4.25 light-years ≈ 268,000 AU, so **~31,500 km**. Its diameter is about 0.15 × the Sun's, so **~17 cm** (smaller than a football at about 22 cm).
+- Earth's circumference is 40,075 km, so 31,500 km ≈ **79%** of the way around.
+
 **Title:** If Earth Were a Marble…
 **Description (first line):** If Earth were a marble, how far away is the Sun? Space scale is wilder than you think.
+**Credits:** Sun footage: NASA/SDO. Spinning Earth: NASA's Scientific Visualization Studio. Marble, stadium and star field: original 3D renders. Music: original.
 **Hashtags:** #space #astronomy #universe #shorts
 **Pinned comment:** "Scale: Earth 1 cm → Sun 1.09 m at 117 m → Proxima Centauri 17 cm at ~31,500 km. What should I scale next?"
 
