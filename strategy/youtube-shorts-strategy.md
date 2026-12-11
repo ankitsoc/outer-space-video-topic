@@ -32,7 +32,7 @@
 ## 3. Retention formula (every Short)
 
 1. **0-2s hook: picture and claim together.** Open on the most striking visual *while* saying the claim. No "Hey guys", no logo.
-   - Bad: "Today we're talking about Jupiter."  Good: "You'd fall for 12 hours before you hit anything." (over a falling POV)
+   - Bad: "Today we're talking about Jupiter."  Good: "NASA dropped a probe into Jupiter. It lasted 58 minutes." (over the probe falling into the clouds)
 2. **Something new on screen every 2-3s:** zoom, cut, number pop-up or comparison object.
 3. **Word-by-word captions,** big, centre-low. Many people watch on mute.
 4. **Open loop in the middle:** "…but that's not the scariest part."
