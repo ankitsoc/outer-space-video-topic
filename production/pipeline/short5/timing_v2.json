@@ -36,5 +36,17 @@
  ],
  "scale_in": 16.9,
  "km_callout": 13.3,
- "tail": 0.6
+ "tail": 0.6,
+ "cuts": {
+  "solo": 3.56,
+  "crab": 5.67,
+  "sun": 10.2,
+  "nyc": 12.3,
+  "scale": 16.4,
+  "earth": 19.0,
+  "close": 22.5
+ },
+ "land": 18.2,
+ "km_line": 13.3,
+ "nyc_zoom_end": 13.7
 }
