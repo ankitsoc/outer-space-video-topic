@@ -48,7 +48,9 @@ sub = np.sin(2 * np.pi * 41.2 * t) * 0.10 * env_adsr(n, 3, 2)
 out += sub[:, None]
 
 def add(sig, at, pan=0.0):
-    i = int(at * SR); j = min(n, i + len(sig))
+    i = int(at * SR)
+    if i < 0: sig = sig[-i:]; i = 0
+    j = min(n, i + len(sig))
     if i >= n: return
     s = sig[: j - i]
     out[i:j, 0] += s * (1 - max(0, pan)); out[i:j, 1] += s * (1 + min(0, pan))
@@ -73,6 +75,25 @@ if "impact" in t_cfg:
     # glass tick of cube landing
     tick = np.sin(2 * np.pi * 3200 * tt[:2400]) * np.exp(-tt[:2400] * 120) * 0.18
     add(tick, t_cfg["impact"], 0.2)
+
+# supernova: bright crack + long rolling rumble
+if "boom2" in t_cfg:
+    L = int(3.0 * SR); tt = np.arange(L) / SR
+    crack = rng.standard_normal(L) * np.exp(-tt * 18) * 0.6
+    roll = lp(rng.standard_normal(L), 140) * np.exp(-tt * 0.9) * 9 * (1 - np.exp(-tt * 30))
+    f = 48 * np.exp(-tt * 1.2) + 28
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.1) * 0.8
+    add((crack * 0.5 + roll * 0.45 + sub * 0.7) * 0.9, t_cfg["boom2"])
+# crush: metal crunch + plastic debris clatter after the impact
+if "impact" in t_cfg:
+    L = int(0.35 * SR); tt = np.arange(L) / SR
+    crunch = lp(rng.standard_normal(L), 1800) * np.exp(-tt * 9) * 3.0
+    add(crunch * 0.5, t_cfg["impact"] + 0.01)
+    for k in range(14):
+        Lk = int(0.03 * SR); tk = np.arange(Lk) / SR
+        fk = rng.uniform(2500, 6500)
+        tick = np.sin(2 * np.pi * fk * tk) * np.exp(-tk * 160) * rng.uniform(0.04, 0.1)
+        add(tick, t_cfg["impact"] + 0.25 + rng.uniform(0, 0.8), rng.uniform(-0.6, 0.6))
 
 # scale beeps
 for b in t_cfg.get("err_beeps", []):

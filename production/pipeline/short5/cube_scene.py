@@ -42,7 +42,7 @@ def mat(name):
     return m, m.node_tree.nodes, m.node_tree.links, m.node_tree.nodes["Principled BSDF"]
 
 # ---------- table: dark slate ----------
-bpy.ops.mesh.primitive_plane_add(size=2.0)
+bpy.ops.mesh.primitive_plane_add(size=8.0)
 table = bpy.context.object
 m, n, l, p = mat("slate")
 p.inputs["Base Color"].default_value = (0.011, 0.0095, 0.008, 1)
@@ -109,6 +109,7 @@ def make_cube(loc):
 def area(name, loc, target, energy, size, color):
     bpy.ops.object.light_add(type="AREA", location=loc)
     L = bpy.context.object; L.data.energy = energy; L.data.size = size; L.data.color = color
+    L.visible_camera = False
     d = Vector(target) - Vector(loc); L.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     return L
 
@@ -158,6 +159,27 @@ if shot in ("open", "close"):
         key_cam(cam, 1, (-0.045, -0.16, 0.06), (0, 0, S * 0.5))
         key_cam(cam, frames, (-0.010, -0.085, 0.030), (0, 0, S * 0.55))
     ease_all(cam)
+    sc.frame_start, sc.frame_end = 1, frames
+
+elif shot == "rush":
+    # opening: camera rushes in from ~1.5 m to a macro of the cube, then settles
+    cube = make_cube((0, 0, S / 2 + 0.0001)); cube.rotation_euler = (0, 0, math.radians(28))
+    area("key", (-0.16, -0.06, 0.05), (0, 0, 0.006), 2.2, 0.015, (1.0, 0.86, 0.70))
+    area("rim", (0.10, 0.14, 0.05), (0, 0, 0.008), 2.0, 0.04, (0.35, 0.50, 1.0))
+    area("fill", (0.15, -0.15, 0.10), (0, 0, 0.006), 0.07, 0.25, (0.8, 0.85, 1.0))
+    area("pool", (0.0, 0.0, 1.2), (0, 0, 0), 6.0, 0.5, (1.0, 0.93, 0.85))  # soft pool of light on the table
+    cam = camera(100, 6.3)
+    foc = empty_at((0, -S * 0.4, S * 0.6)); cam.data.dof.focus_object = foc
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+    ramp.inputs[3].default_value = 0.8; ramp.inputs[4].default_value = 0.95
+    frames = 107; ARR = 32
+    key_cam(cam, 1, (0.30, -1.55, 0.62), (0, 0, S * 0.5))
+    key_cam(cam, ARR, (0.004, -0.16, 0.062), (0, 0, S * 0.52))
+    key_cam(cam, frames, (0.012, -0.135, 0.050), (0, 0, S * 0.55))
+    for fc in ease_all(cam):
+        k0, k1, k2 = fc.keyframe_points
+        k0.interpolation = "CUBIC"; k0.easing = "EASE_OUT"
+        k1.interpolation = "SINE"; k1.easing = "EASE_IN_OUT"
     sc.frame_start, sc.frame_end = 1, frames
 
 elif shot == "scale":
@@ -214,19 +236,94 @@ elif shot == "scale":
     key_cam(cam, 1, (0.0, -0.36, 0.135), (0, -0.03, 0.028))
     key_cam(cam, FR, (0.0, -0.32, 0.12), (0, -0.028, 0.028))
     ease_all(cam)
+    import random as _r
+    rr = _r.Random(5)
+    SQ = 0.55                      # base squashes to 42 % height
+    # --- objects that follow the squashed base: LCD, text, labels ---
+    front = [lcd, txt] + [o for o in sc.objects if o.type == "FONT" and o != txt]
+    for o in front:
+        o["z0"] = o.location.z
+    base["z0"] = base.location.z
+    base["minz"] = min(v.co.z for v in base.data.vertices)
+    # --- crumpled platform (swapped in at impact): dense grid + dent + crumple displacements ---
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=160, y_subdivisions=120, size=1, location=(0, 0.012, H + 0.004))
+    crum = bpy.context.object
+    crum.scale = ((W - 0.016), (D - 0.052), 1); bpy.ops.object.transform_apply(scale=True)
+    sol = crum.modifiers.new("sol", "SOLIDIFY"); sol.thickness = 0.004; sol.offset = -1
+    crum.data.materials.append(top.data.materials[0])
+    dent_c = empty_at((0, 0.02, H)); 
+    t1 = bpy.data.textures.new("dent", "BLEND"); t1.progression = "SPHERICAL"
+    dm = crum.modifiers.new("dent", "DISPLACE"); dm.texture = t1; dm.texture_coords = "OBJECT"
+    dm.texture_coords_object = dent_c; dm.direction = "Z"; dm.mid_level = 0.0; dm.strength = 0.0
+    dent_c.scale = (0.024, 0.024, 0.024)
+    t2 = bpy.data.textures.new("crumple", "VORONOI"); t2.noise_scale = 0.022; t2.distance_metric = "MINKOVSKY_FOUR"
+    cm = crum.modifiers.new("crumple", "DISPLACE"); cm.texture = t2; cm.texture_coords = "OBJECT"
+    cm.direction = "Z"; cm.strength = 0.0; cm.mid_level = 0.5
+    for poly in crum.data.polygons: poly.use_smooth = True
+    # the body under the plate dents with it (dense mesh + same dent texture)
+    bsub = base.modifiers.new("bsub", "SUBSURF"); bsub.subdivision_type = "SIMPLE"; bsub.levels = bsub.render_levels = 6
+    bdm = base.modifiers.new("bdent", "DISPLACE"); bdm.texture = t1; bdm.texture_coords = "OBJECT"
+    bdm.texture_coords_object = dent_c; bdm.direction = "Z"; bdm.mid_level = 0.0; bdm.strength = 0.0
+    crum["z0"] = crum.location.z
+    # --- debris chips ---
+    chips = []
+    for i in range(34):
+        sz = rr.uniform(0.0015, 0.0045)
+        bpy.ops.mesh.primitive_cube_add(size=sz); ch = bpy.context.object
+        ch.scale = (1, rr.uniform(0.5, 1.4), rr.uniform(0.3, 0.9))
+        ch.data.materials.append((top if rr.random() < 0.35 else base).data.materials[0])
+        p0 = Vector((rr.uniform(-0.03, 0.03), rr.uniform(-0.09, 0.04), H * 0.8))
+        ang = rr.uniform(0, 2 * math.pi); sp = rr.uniform(0.35, 1.1)
+        v0 = Vector((math.cos(ang) * sp, math.sin(ang) * sp * 0.8 - 0.25, rr.uniform(0.5, 1.4)))
+        spin = Vector((rr.uniform(-25, 25), rr.uniform(-25, 25), rr.uniform(-25, 25)))
+        ch["p0"] = p0; ch["v0"] = v0; ch["spin"] = spin; ch["sz"] = sz
+        chips.append(ch)
     def readout(f):
         if f < land: return "0.0 g"
         t = (f - land) // 2
-        seq = ["16.4 g", "8.31 kg", "Err", "Err", "", "Err", "Err", "", "Err", "Err", "", "Err"]
+        seq = ["16.4 g", "8.31 kg", "88888", "Err", "", "Err", "", "", "E", "", "", ""]
         return seq[min(t, len(seq) - 1)]
+    def crush(f):
+        t = max(0, f - land)                       # frames since impact
+        k = 1 - math.exp(-t / 1.6) if f >= land else 0.0   # fast squash
+        hit = f >= land
+        top.hide_render = hit
+        crum.hide_render = not hit
+        sc.objects["Area.002"].data.energy = 0.35 if hit else 2.0
+        dm.strength = -0.009 * k            # deep dent under the cube
+        bdm.strength = -0.009 * k / max(0.3, (1 - (1 - SQ) * k))
+        cm.strength = 0.0018 * k            # crumpled ripples
+        crum.location.z = crum["z0"] - (1 - SQ) * H * k
+        sq = 1 - (1 - SQ) * k
+        base.scale = (1 + 0.05 * k, 1 + 0.03 * k, sq); base.location.z = -sq * base["minz"]
+        for o in front:
+            o.location.z = o["z0"] - (1 - SQ) * H * k
+        # cube rides the platform down into the V
+        if hit:
+            cube.location.z = TOPZ + S / 2 - (1 - SQ) * H * k - 0.016 * k
+        # chips: ballistic, resting on the table
+        for ch in chips:
+            if not hit:
+                ch.hide_render = True; continue
+            ch.hide_render = False
+            tt = t / FPS
+            pz = ch["p0"][2] + ch["v0"][2] * tt - 4.9 * tt * tt
+            px = ch["p0"][0] + ch["v0"][0] * tt; py = ch["p0"][1] + ch["v0"][1] * tt
+            rest = pz < ch["sz"] / 2
+            ch.location = (px, py, max(ch["sz"] / 2, pz))
+            ch.rotation_euler = tuple(0 if rest else ch["spin"][j] * tt for j in range(3))
+        # display dies after the flicker
+        txt.hide_render = readout(f) == ""
     def jolt(f):
         t = f - land
-        return {0: -0.0018, 1: 0.0012, 2: -0.0008, 3: 0.0005, 4: -0.0002}.get(t, 0.0)
-    def dip(f):  # platform presses down
+        if t < 0 or t > 14: return 0.0
+        return 0.006 * math.exp(-t / 4.0) * (1 if t % 2 == 0 else -1)
+    def jolt_x(f):
         t = f - land
-        return -0.0015 if t >= 0 else 0.0
+        if t < 0 or t > 14: return 0.0
+        return 0.004 * math.exp(-t / 4.0) * (1 if t % 3 == 0 else -1)
     handlers.append(("txt", txt, readout)); handlers.append(("jolt", cam, jolt))
-    handlers.append(("dip", top, dip)); handlers.append(("dip", cube, dip))
+    handlers.append(("joltx", cam, jolt_x)); handlers.append(("fn", None, crush))
     sc.frame_start, sc.frame_end = 1, FR
 
 os.makedirs(a.out, exist_ok=True)
@@ -236,13 +333,15 @@ for f in frames:
     for kind, obj, fn in handlers:
         if kind == "txt": obj.data.body = fn(f)
         if kind == "jolt": obj.location.z += fn(f)
+        if kind == "joltx": obj.location.x += fn(f); obj.rotation_euler.y += fn(f) * 4
+        if kind == "fn" and not os.environ.get("NOCRUSH"): fn(f)
         if kind == "dip":
             if obj.animation_data is None:
                 obj["z0"] = obj.get("z0", obj.location.z); obj.location.z = obj["z0"] + fn(f)
             else:
                 obj.location.z += fn(f)
     if os.environ.get("DBG"):
-        for o in sc.objects: print("OBJ", o.name, o.type, tuple(round(v,4) for v in o.location), tuple(round(v,4) for v in o.dimensions), getattr(o.data,"body",""))
+        for o in sc.objects: print("OBJ", o.name, o.type, o.hide_render, tuple(round(v,4) for v in o.location), tuple(round(v,3) for v in o.scale), tuple(round(v,4) for v in o.dimensions))
     sc.render.filepath = os.path.join(a.out, f"{shot}_{f:04d}.png")
     bpy.ops.render.render(write_still=True)
     print("done", f, flush=True)
